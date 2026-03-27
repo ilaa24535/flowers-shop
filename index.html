@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Цветы Коломана - Доставка букетов</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#">Цветы Коломана</a>
+        <nav class="topbar-nav">
+          <a href="#catalog">Каталог</a>
+          <button type="button" class="topbar-btn open-checkout">Оформление</button>
+          <a href="http://localhost:3000/admin">Админ</a>
+        </nav>
+        <button type="button" class="cart-link open-checkout">Корзина <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Доставим красивые букеты по Коломане за 2 часа</h1>
+        <p>Свежие цветы, стильная упаковка и бесплатная открытка к каждому заказу</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary open-checkout">Оформить заказ</button>
+          <a href="#catalog" class="btn btn-secondary">Смотреть букеты</a>
+        </div>
+        <p class="rating">⭐⭐⭐⭐⭐ 4.9 на основе 120 заказов</p>
+        <ul class="hero-benefits">
+          <li>🚚 Доставка за 2 часа</li>
+          <li>🌸 Свежие цветы</li>
+          <li>🎁 Бесплатная открытка</li>
+        </ul>
+      </div>
+    </section>
+
+    <main>
+      <section id="catalog" class="container section">
+        <div class="catalog-head">
+          <h2>Популярные букеты</h2>
+        </div>
+        <div class="catalog-layout">
+          <aside class="filters">
+            <h3>Фильтры</h3>
+            <div class="field">
+              <label for="filterCategory">По типу</label>
+              <select id="filterCategory">
+                <option value="">Все</option>
+                <option value="roses">Розы</option>
+                <option value="tulips">Тюльпаны</option>
+                <option value="mixed">Сборные</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterPrice">По цене</label>
+              <select id="filterPrice">
+                <option value="">Любая</option>
+                <option value="low">до 2000</option>
+                <option value="mid">2000-3000</option>
+                <option value="high">3000+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterOccasion">По поводу</label>
+              <select id="filterOccasion">
+                <option value="">Любой</option>
+                <option value="birthday">День рождения</option>
+                <option value="date">Свидание</option>
+                <option value="sorry">Извинение</option>
+              </select>
+            </div>
+            <div class="filters-contacts">
+              <h4>Контакты</h4>
+              <p>📞 <a href="tel:+79858356202">+7 985 835 6202</a></p>
+              <p>VK: <a href="https://vk.ru/club230280871" target="_blank" rel="noopener noreferrer">vk.ru/club230280871</a></p>
+              <p>Telegram: <a href="https://t.me/Danilka1221" target="_blank" rel="noopener noreferrer">@Danilka1221</a></p>
+            </div>
+          </aside>
+
+          <div id="products" class="products"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-content">
+        <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Закрыть">✕</button>
+        <h2 id="checkoutTitle">Укажите адрес доставки</h2>
+
+        <div class="address-quick">
+          <input id="quickAddress" type="text" placeholder="Город, улица, дом" />
+          <button type="button" class="btn btn-secondary" id="applyQuickAddress">Выбрать</button>
+        </div>
+
+        <div class="address-hint">
+          <p><strong>Чем точнее, тем выгоднее</strong></p>
+          <p>Ассортимент и стоимость доставки зависят от конкретной локации.</p>
+        </div>
+
+        <div class="map-wrap">
+          <div id="deliveryMap" class="map-frame" aria-label="Карта доставки"></div>
+        </div>
+
+        <div class="order-progress" aria-label="Прогресс оформления">
+          <span class="step active">Контакты</span>
+          <span class="step active">Доставка</span>
+          <span class="step">Подтверждение</span>
+        </div>
+        <div class="order-layout">
+          <form id="orderForm" class="order-form">
+            <fieldset class="form-card">
+              <legend>📇 Кому связаться по заказу?</legend>
+              <div class="field">
+                <label for="customerName">Ваше имя</label>
+                <input id="customerName" name="customerName" type="text" placeholder="Иван" required />
+              </div>
+              <div class="field">
+                <label for="phone">Номер для связи 📞</label>
+                <input id="phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required />
+              </div>
+            </fieldset>
+
+            <fieldset class="form-card">
+              <legend>🚚 Куда и когда доставить?</legend>
+              <div class="field">
+                <label for="district">Район доставки (Коломана)</label>
+                <select id="district" name="district" required>
+                  <option value="">-- Выберите район --</option>
+                  <option value="center">Центр (доставка 200 ₽)</option>
+                  <option value="north">Северный район (доставка 300 ₽)</option>
+                  <option value="south">Южный район (доставка 350 ₽)</option>
+                  <option value="suburb">Пригород Коломаны (доставка 500 ₽)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="address">Адрес доставки 📍</label>
+                <input id="address" name="address" type="text" placeholder="ул. Ленина, 10, кв. 5" required />
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="deliveryDate">Дата доставки</label>
+                  <input id="deliveryDate" name="deliveryDate" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryTime">Время доставки</label>
+                  <select id="deliveryTime" name="deliveryTime" required>
+                    <option value="">-- Выберите время --</option>
+                    <option value="10:00-12:00">10:00-12:00</option>
+                    <option value="12:00-15:00">12:00-15:00</option>
+                    <option value="15:00-18:00">15:00-18:00</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-card">
+              <legend>✨ Добавим немного магии</legend>
+              <div class="field">
+                <label for="cardText">Что написать в открытке 💌</label>
+                <input id="cardText" name="cardText" type="text" placeholder="С любовью и теплом 💖" />
+              </div>
+              <div class="field">
+                <label for="comment">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" rows="3" placeholder="Подъезд, этаж, код домофона"></textarea>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="noCall" name="noCall" />
+                Не звонить получателю
+              </label>
+            </fieldset>
+
+            <button class="btn btn-primary" type="submit">🔥 Оформить заказ</button>
+            <div id="result" class="result hidden" aria-live="polite"></div>
+          </form>
+
+          <aside class="checkout-summary" id="checkoutSummary">
+            <h3>🧾 Итог заказа</h3>
+            <div id="checkoutItems" class="checkout-items"></div>
+            <p>Товары: <strong id="checkoutSubtotal">0 ₽</strong></p>
+            <p>Доставка: <strong id="checkoutDelivery">0 ₽</strong></p>
+            <p class="total">Итого: <strong id="checkoutTotal">0 ₽</strong></p>
+            <p class="trust">🔒 Данные защищены</p>
+            <p class="trust">🚚 Доставка точно в срок</p>
+            <p class="trust">📞 Подтвердим заказ звонком</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="successModal" class="success-modal hidden" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="success-modal-backdrop"></div>
+      <div class="success-modal-card">
+        <div class="success-check">✓</div>
+        <h3 id="successTitle">Заказ оформлен</h3>
+        <p id="orderSuccessText"></p>
+        <button type="button" class="btn btn-primary" id="successCloseBtn">Отлично</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>Цветы Коломана</strong>
+          <p>Ежедневно 09:00-21:00</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

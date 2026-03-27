@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в админку</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      body { background: #f6f4f8; }
+      .login-wrap { width: min(420px, 92%); margin: 80px auto; }
+      .login-card { background: #fff; border: 1px solid #eaddea; border-radius: 14px; padding: 18px; }
+      .login-card h1 { margin: 0 0 14px; }
+      .error { color: #b42343; margin-top: 10px; min-height: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="login-wrap">
+      <form id="loginForm" class="login-card">
+        <h1>Вход в админ-панель</h1>
+        <div class="field">
+          <label for="username">Логин</label>
+          <input id="username" name="username" type="text" required />
+        </div>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Войти</button>
+        <p id="errorText" class="error"></p>
+      </form>
+    </div>
+    <script>
+      const form = document.getElementById("loginForm");
+      const errorText = document.getElementById("errorText");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errorText.textContent = "";
+        const formData = new FormData(form);
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: formData.get("username"),
+            password: formData.get("password"),
+          }),
+        });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          errorText.textContent = data.error || "Ошибка входа.";
+          return;
+        }
+        window.location.href = "/admin";
+      });
+    </script>
+  </body>
+</html>
